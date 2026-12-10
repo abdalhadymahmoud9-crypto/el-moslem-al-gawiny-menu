@@ -359,6 +359,13 @@ ul { list-style: none; }
     <p id="deliveryHintBox" class="mode-extra hidden">اكتب العنوان ورقم الموبايل في السلة، والأوردر بيوصل على واتساب الكافيه.</p>
   </header>
 
+  <section id="noticeBox" class="offer" aria-label="ملاحظة" style="display:block">
+    <p class="offer-label" id="noticeLabel"></p>
+    <h2 id="noticeTitle"></h2>
+    <p class="price" id="noticeText" style="font-size:13px;color:var(--ink-2);line-height:1.6"></p>
+  </section>
+
+
   <div class="sticky">
     <div class="search">
       <svg class="ico-search" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -384,11 +391,6 @@ ul { list-style: none; }
       <button class="btn btn-line btn-sm" onclick="resetFilters()">عرض كل المنيو</button>
     </div>
 
-  <section id="noticeBox" class="offer" aria-label="ملاحظة" style="display:block">
-    <p class="offer-label" id="noticeLabel"></p>
-    <h2 id="noticeTitle"></h2>
-    <p class="price" id="noticeText" style="font-size:13px;color:var(--ink-2);line-height:1.6"></p>
-  </section>
 
 
   </main>
@@ -534,7 +536,7 @@ ul { list-style: none; }
 const SITE = {
   "brand": "المسلم الجعويني",
   "tagline": "ساندوتشات ومشويات ومصري — السويس",
-  "hours": "الطلب والاستفسار على رقم الفرع",
+  "hours": "السويس",
   "whatsapp": "",
   "currency": "ج.م",
   "tables": [
@@ -548,12 +550,12 @@ const SITE = {
   "notice": {
     "label": "ملاحظة",
     "title": "الأسعار من منيو المطعم المنشور",
-    "text": "الأصناف والأسعار منقولة من منيو المطعم المنشور على منصات التوصيل، وممكن تتغير من المطعم نفسه. الصور توضيحية مش صور المطعم. الصفحة دي مش تابعة للمطعم؛ أي تعديل يجي من المطعم بنستبدل بيه المحتوى فورًا. (2 صنف في المنيو المنشور من غير سعر، فمش ظاهر هنا لحد ما المطعم يبعت سعره.). الصفحة دي مش تابعة للمطعم رسميًا."
+    "text": "الأصناف والأسعار منقولة من منيو المطعم المنشور على منصات التوصيل، وممكن تتغير من المطعم نفسه. الصور توضيحية مش صور المطعم. الصفحة دي مش تابعة للمطعم؛ أي تعديل يجي من المطعم بنستبدل بيه المحتوى فورًا. (2 صنف في المنيو المنشور من غير سعر، فمش ظاهر هنا لحد ما المطعم يبعت سعره.). الصفحة دي مش تابعة للمطعم."
   },
   "footer": {
     "title": "المسلم الجعويني — السويس",
-    "line": "الطلب على الخط الأرضي 0744901144. الصفحة دي مش تابعة للمطعم رسميًا.",
-    "credit": "الأسعار من منيو المطعم المنشور على منصات التوصيل، والصور توضيحية. الصفحة مش تابعة للمطعم. الصفحة دي مش تابعة للمطعم رسميًا."
+    "line": "الصفحة دي مش تابعة للمطعم.",
+    "credit": "الأسعار من منيو المطعم المنشور على منصات التوصيل، والصور توضيحية. الصفحة مش تابعة للمطعم. الصفحة دي مش تابعة للمطعم."
   },
   "phone": ""
 };
@@ -903,7 +905,7 @@ function buildWhatsAppMessage() {
 
 let lastGeneratedWhatsAppUrl = '';
 function submitOrderToWhatsApp(previewOnly) {
-  if (!CAFE_WHATSAPP_NUMBER && !previewOnly) { location.href = 'tel:0744901144'; return; }
+  if (!CAFE_WHATSAPP_NUMBER && !previewOnly) { showToast('الطلب على رقم المطعم — الرقم مش متظبط على الصفحة'); return; }
   if (!previewOnly && state.orderMode === 'delivery' && !$('deliveryAddressInput').value.trim()) {
     showToast('اكتب عنوان التوصيل أو رقم الموبايل');
     $('deliveryAddressInput').focus();
